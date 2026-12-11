@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8eeee">
+  <meta name="description" content="Agende seu horário na Fernanda Nails. Manicure e pedicure com carinho.">
+  <title>Fernanda Nails | Agende seu horário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Fernanda Nails início">
+      <span class="brand-mark">FN</span>
+      <span><strong>FERNANDA NAILS</strong><small>MANICURE & PEDICURE</small></span>
+    </a>
+    <a class="admin-link" href="#admin">Área da Fernanda</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">UM MOMENTO DE CUIDADO É SEU</span>
+        <h1>Suas mãos e pés<br><em>merecem carinho.</em></h1>
+        <p>Escolha seu serviço, encontre um horário disponível e faça seu agendamento em poucos passos.</p>
+        <a class="primary-btn" href="#agendar">Agendar meu horário <span>↗</span></a>
+        <div class="hero-note"><span class="tiny-star">✳</span> Atendimento com hora marcada</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustração decorativa de unhas">
+        <div class="art-circle"></div><div class="art-label">beleza<br>em cada<br>detalhe</div>
+        <div class="polish polish-one"></div><div class="polish polish-two"></div>
+        <div class="nail nail-one"></div><div class="nail nail-two"></div><div class="nail nail-three"></div>
+        <span class="art-spark">✦</span>
+      </div>
+    </section>
+
+    <section class="booking-section" id="agendar">
+      <div class="section-heading">
+        <span class="eyebrow">RESERVE SEU MOMENTO</span>
+        <h2>Agende seu horário</h2>
+        <p>Os horários em verde estão livres. Os vermelhos já estão ocupados ou bloqueados.</p>
+      </div>
+      <div class="booking-card">
+        <div class="booking-step">
+          <label for="service">01 <span>Escolha o serviço</span></label>
+          <select id="service"><option value="">Carregando serviços...</option></select>
+        </div>
+        <div class="booking-step">
+          <label for="date">02 <span>Escolha o dia</span></label>
+          <input id="date" type="date">
+        </div>
+        <div class="availability-head">
+          <div><label>03 <span>Escolha um horário</span></label><small>Atendimento de 1 hora · 09h às 18h</small></div>
+          <div class="legend"><span><i class="green-dot"></i> Livre</span><span><i class="red-dot"></i> Ocupado</span></div>
+        </div>
+        <div id="slots" class="slots"><p class="empty-state">Escolha uma data para consultar os horários.</p></div>
+        <form id="booking-form" class="customer-form hidden">
+          <div class="form-title"><span>04</span><div><strong>Seus dados</strong><small>Para confirmar seu pedido de horário.</small></div></div>
+          <div class="field"><label for="customer-name">Seu nome</label><input id="customer-name" required maxlength="80" placeholder="Como podemos te chamar?"></div>
+          <div class="field"><label for="customer-phone">Seu WhatsApp</label><input id="customer-phone" required inputmode="tel" maxlength="20" placeholder="(51) 99999-9999"></div>
+          <button class="primary-btn full" type="submit">Enviar agendamento <span>↗</span></button>
+          <p class="privacy-note">Seus dados serão usados somente para organizar e confirmar seu atendimento.</p>
+        </form>
+        <div id="message" class="message" role="status"></div>
+      </div>
+    </section>
+
+    <section class="services-section" id="servicos">
+      <div class="section-heading">
+        <span class="eyebrow">CUIDADO EM CADA DETALHE</span><h2>Nossos serviços</h2>
+      </div>
+      <div id="service-cards" class="service-cards">
+        <article class="service-card"><span>✳</span><h3>Manicure</h3><p>Cuidado e beleza para suas mãos.</p></article>
+        <article class="service-card"><span>✧</span><h3>Pedicure</h3><p>Um momento especial para seus pés.</p></article>
+      </div>
+    </section>
+
+    <section class="admin-section" id="admin">
+      <div class="section-heading">
+        <span class="eyebrow">ACESSO RESTRITO</span><h2>Painel da Fernanda</h2>
+        <p>Entre para acompanhar os pedidos, bloquear horários e organizar sua agenda.</p>
+      </div>
+      <div class="admin-card">
+        <form id="login-form">
+          <div class="field"><label for="admin-email">E-mail</label><input id="admin-email" type="email" required placeholder="Seu e-mail de acesso"></div>
+          <div class="field"><label for="admin-password">Senha</label><input id="admin-password" type="password" required placeholder="Sua senha"></div>
+          <button class="primary-btn full" type="submit">Entrar no painel</button>
+        </form>
+        <div id="admin-panel" class="hidden">
+          <div class="admin-toolbar"><strong>Agenda de atendimentos</strong><button id="logout" class="text-btn">Sair</button></div>
+          <div class="field"><label for="admin-date">Ver agenda do dia</label><input id="admin-date" type="date"></div>
+          <div id="admin-bookings"></div>
+          <div class="admin-divider"></div>
+          <h3>Bloquear um horário</h3>
+          <p class="small-muted">Use quando não quiser receber agendamentos naquele horário.</p>
+          <div class="field"><label for="block-date">Data</label><input id="block-date" type="date"></div>
+          <div class="field"><label for="block-time">Horário</label><select id="block-time"></select></div>
+          <div class="field"><label for="block-reason">Motivo (opcional)</label><input id="block-reason" maxlength="100" placeholder="Ex.: compromisso"></div>
+          <button id="block-button" class="secondary-btn full" type="button">Bloquear horário</button>
+          <div class="admin-divider"></div>
+          <h3>Disponibilidade semanal</h3>
+          <p class="small-muted">Marque os dias em que atende. Os horários são gerados automaticamente das 09h às 18h, em períodos de uma hora.</p>
+          <div id="weekdays" class="weekday-list"></div>
+          <button id="save-weekdays" class="secondary-btn full" type="button">Salvar dias de atendimento</button>
+        </div>
+        <div id="admin-message" class="message" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand">FERNANDA NAILS</div><p>Manicure & Pedicure · Um cuidado só seu.</p><small>© <span id="year"></span> Fernanda Nails</small></footer>
+</body>
+</html>
